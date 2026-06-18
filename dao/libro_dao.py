@@ -3,7 +3,7 @@ from models.libro import Libro
 
 class LibroDAO:
 
-    def onbtener_todo(self): 
+    def obtener_todo(self): 
         conexion = Conexion.obtener_conexion()
         cursor =conexion.cursor()
 
@@ -11,10 +11,74 @@ class LibroDAO:
         registros = cursor.fetchall()
 
         libros = []
-        for registro in registro :
+        for registros in registros :
              libro = Libro(
-                 id = registro [0],
-                 autor = registro [1],
-                 isbn = registro [2],
-                 disponible = registro [3]
+                 id = registros [0],
+                 titulo = registros[1],
+                 autor = registros [2],
+                 isbn = registros [3],
+                 disponible = registros [4]
              )
+             libros.append(libro)
+        cursor.close()
+        conexion.close()
+        return libros 
+    
+    def insertar(self, libro):
+        conexion = Conexion.obtener_conexion()
+        cursor = conexion.cursor()
+
+        sql = """ 
+        INSERT INTO libro (titulo, autor, isbn, disponible)
+        VALUES (%s, %s, %s, %s)
+        """
+
+        cursor.execute(sql, (
+            libro.titulo,
+            libro.autor,
+            libro.sbn,
+            libro.disponible
+        ))
+
+        conexion.commit()
+        cursor.close()
+        conexion.close()
+
+        #UPDATE 
+    def actualizar (self,libro):
+        conexion = Conexion.obtener_conexion()
+        cursor = conexion.cursor()
+
+        sql = """
+        UPDATE libro 
+        SET titulo = %s, autor = %s, isbn = %s, disponible = %s 
+        WHERE id = %s
+        """
+
+        cursor.execute(sql, ( 
+                        libro.titulo,
+                        libro.autor,
+                        libro.isbn,
+                        libro.disponible,
+                        libro.id 
+                            ))
+            
+        conexion.commit()
+        cursor.close()
+        conexion.close()
+
+    #DELETE
+    def eliminar(self,id):
+        conexion = Conexion.obtener_conexion()
+        cursor = conexion.cursor()
+
+        cursor.execute("DELETE FROM libro WHERE id = %s", (id))
+
+        conexion.commit()
+        cursor.close()
+        conexion.close()
+            
+
+
+            
+            
